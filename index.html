@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Headroom</title><style>
+:root{--bg:#f4f7fb;--p:#fff;--ink:#17243a;--mu:#718096;--ln:#e5ebf3;--bl:#3767f5;--bt:#eaf0ff;--gr:#16865b;--rd:#c94b55;--rt:#fdecee;--sb:#111d33}
+body.dark{--bg:#0e1626;--p:#16233a;--ink:#e6edf7;--ln:#243654;--bt:#1d2f55;--rt:#3a2230}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+#app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}.mn{min-width:0}
+aside{background:var(--sb);color:#cbd5e6;padding:24px 15px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:10px;align-items:center;color:#fff;font-size:20px;font-weight:750;margin-bottom:20px}
+.logo i{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#7da0ff,#3767f5);display:grid;place-items:center;font-style:normal}
+aside small{display:block;margin:18px 0 6px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.55}
+aside button{all:unset;box-sizing:border-box;display:flex;gap:10px;width:100%;padding:11px 12px;border-radius:9px;cursor:pointer}
+aside button:hover,aside button.on{background:#243654;color:#fff}
+.run{position:absolute;bottom:20px;font-size:12px}.run:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fbf84;margin-right:8px}
+header{height:74px;background:var(--p);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:10px}
+.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#mb{display:none}
+.pill{border:1px solid var(--ln);background:var(--p);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:650;cursor:pointer}
+.pill.ok{background:#e4f6ee;color:var(--gr);border-color:#bfe8d5}.pill.warn{background:#fff3dc;color:#a8650a;border-color:#f3dba6}
+.av{width:34px;height:34px;border-radius:50%;background:var(--bl);color:#fff;display:grid;place-items:center;font-weight:700}
+main{padding:28px 32px;max-width:1500px}
+.ph{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}.ph h1{font-size:27px;margin:2px 0}.ph p{margin:0}
+.ey{color:var(--bl);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.mu{color:var(--mu)}
+.c{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:19px;box-shadow:0 8px 28px rgba(22,39,70,.06)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}.g2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.st b{display:block;font-size:24px}.ch{display:flex;justify-content:space-between;align-items:center}.ch h3,.c h3{margin:0 0 8px}a{color:var(--bl);cursor:pointer}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}.row>div{flex:1}
+.bar{height:5px;background:var(--ln);border-radius:9px;margin-top:4px}.bar i{display:block;height:100%;background:var(--bl);border-radius:9px}
+.b{border:1px solid var(--bl);background:var(--bl);color:#fff;border-radius:9px;padding:8px 14px;font-weight:650;cursor:pointer;font-size:13px}
+.b.s{background:var(--p);color:var(--ink);border-color:var(--ln)}.b.d{background:var(--rt);color:var(--rd);border-color:transparent}.b.x{padding:4px 8px}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;background:var(--ln);color:var(--mu);margin:0 4px 4px 0}.tag.bl{background:var(--bt);color:var(--bl)}.tag.rd{background:var(--rt);color:var(--rd)}
+.tg{position:relative;display:inline-block;width:36px;height:21px}.tg input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
+.tg i{position:absolute;inset:0;background:#c5cedc;border-radius:99px;transition:.15s}.tg i:after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.15s}
+.tg input:checked+i{background:var(--bl)}.tg input:checked+i:after{left:18px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);text-align:left;padding:8px}td{padding:13px 8px;border-top:1px solid var(--ln)}
+#sniBackground{width:auto;flex:0 0 auto}
+.sni-toggle{border:0;background:transparent;color:var(--bl);font:inherit;font-size:12px;cursor:pointer;padding:0 8px 0 0}
+.sni-child{padding:0 8px 12px 30px}
+.device-activity-toggle{display:inline-flex;width:auto;padding:0 8px 0 0;color:var(--bl);font:inherit;cursor:pointer}
+.device-activity td{padding:0 8px 12px 30px;background:var(--p)}
+.device-activity-panel{padding:12px 16px;border:1px solid var(--ln);border-radius:10px;background:var(--bg)}
+.device-activity-panel h4{margin:0 0 6px}
+.nt{background:#fff6e0;color:#7a5200;border:1px solid #f3dba6;border-radius:10px;padding:10px 14px;margin-bottom:14px}body.dark .nt{background:#3a3220;color:#f0d9a0}
+.tb{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}input,select{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:9px;background:var(--p);color:var(--ink);width:100%}.tb input{max-width:300px}.tb select{width:auto}
+.ov{position:fixed;inset:0;background:rgba(10,18,32,.6);display:grid;place-items:center;z-index:9;padding:12px}.ov[hidden]{display:none}
+.mc{background:var(--p);border-radius:14px;padding:22px;width:100%;max-width:600px;max-height:92vh;overflow:auto}.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg label{font-size:12px;font-weight:650}.fg .f{grid-column:1/-1}
+#ts{position:fixed;right:20px;bottom:20px;background:#17243a;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:20}
+.ro .tg,.ro .ed{pointer-events:none;opacity:.5}pre{white-space:pre-wrap;font-size:12px}
+@media(max-width:1050px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}main{padding:20px}}
+@media(max-width:720px){#app{grid-template-columns:1fr}aside{display:none;position:fixed;z-index:8;width:238px}aside.open{display:block}#mb{display:inline}.fg{grid-template-columns:1fr}header{padding:0 14px}}
+</style></head><body>
+<div id="app"><aside id="sb"></aside><div class="mn"><header id="tb"></header><main id="pg"></main></div></div>
+<div class="ov" id="lg"><div class="mc" style="max-width:380px"><h3>Sign in to Headroom</h3><div class="fg"><div class="f"><label>Username</label><input id="lu" autocomplete="username"></div><div class="f"><label>Password</label><input id="lp" type="password" autocomplete="current-password"></div><div class="f"><label>Gateway URL (blank = this host)</label><input id="lgu" placeholder="http://192.168.137.1:8765"></div></div><p id="le" style="color:var(--rd);min-height:20px"></p><div class="r"><button class="b" onclick="auth('in')">Sign in</button><button class="b s" onclick="auth('up')">Request access</button></div><p class="mu" style="font-size:12px">Username 4–20 letters/digits/_. Password 8+ characters with a letter and a digit. The first account must be created on the gateway PC (localhost) and becomes admin; later accounts wait for approval.</p></div></div>
+<div class="ov" id="md" hidden></div><div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),SS=sessionStorage,LS=localStorage;
+const DEF=()=>({devices:[],traffic_rules:[],schedules:[{id:1,name:'Work hours',days:'Mon–Fri',start:'09:00',end:'17:00',description:'Business hours',enabled:true},{id:2,name:'Guest access window',days:'Every day',start:'08:00',end:'20:00',description:'When guests may use the network',enabled:false}],profiles:[{id:1,name:'Work',description:'Business devices',down:10,up:2,priority:'Business first',enabled:true},{id:2,name:'Guest',description:'Visitors',down:2,up:1,priority:'Guest conservative',enabled:true},{id:3,name:'Unrestricted',description:'No limits',down:0,up:0,priority:'Balanced',enabled:true}]});
+const KEYS=['devices','traffic_rules','schedules','profiles'];
+let S={...DEF(),activity:[],api:{url:LS.hr_url||'',key:''}},me=null,T=null,pg='overview',fl={q:'',f:'all'},users=[],timer,deviceActivityExpanded=new Set();
+const base=()=>S.api.url.replace(/\/$/,'')+'/api/v1';
+async function api(p,o={}){const t=SS.hr_tok||S.api.key;const r=await fetch(base()+p,{method:o.m||'GET',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:o.b?JSON.stringify(o.b):undefined});const j=await r.json().catch(()=>({}));if(r.status===401&&!p.startsWith('/auth')){logout();throw Error('Session ended — sign in again')}if(!r.ok)throw Error(j.error||r.statusText);return j}
+function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',3000)}
+const isA=()=>me&&me.role==='admin',nid=a=>Math.max(0,...a.map(x=>x.id||0))+1;
+const gw=()=>{const s=T&&T.enforcement_state;return s==='active'?{ok:1,l:'Enforcing',t:'Gateway enforcing'}:{ok:0,l:T?s:'Offline',t:'Gateway: '+(T?s:'offline')}};
+async function saveState(msg){if(msg)S.activity=[{t:new Date().toLocaleTimeString(),m:msg},...S.activity].slice(0,6);renderAll();if(!isA())return;try{await api('/policies',{m:'PUT',b:Object.fromEntries(KEYS.map(k=>[k,S[k]]))});toast('Saved to gateway')}catch(e){toast('Save failed: '+e.message)}}
+// ---------- UI helpers
+const hd=(e,h,s,a='')=>`<div class="ph"><div><b class="ey">${e}</b><h1>${h}</h1><p class="mu">${s}</p></div><div class="r">${a}</div></div>`;
+const btn=(l,f,c='')=>`<button class="b ${c}" onclick="${f}">${l}</button>`,st=(l,v)=>`<div class="c st"><span class="mu">${l}</span><b>${esc(v)}</b></div>`;
+const tgl=(k,id,on)=>`<label class="tg"><input type="checkbox" ${on?'checked':''} onchange="tog('${k}',${id},this.checked)"><i></i></label>`;
+const tag=(t,c='')=>`<span class="tag ${c}">${esc(t)}</span>`,tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.join('')||`<tr><td colspan="${h.length}" class="mu">Nothing here yet.</td></tr>`}</table></div>`;
+const act=(k,id,extra='')=>`<span class="ed">${btn('Edit',`edit('${k}',${id})`,'s x')} ${extra}${btn('Delete',`del('${k}',${id})`,'d x')}</span>`;
+const nt=d=>d.blocked?tag('Blocked','rd'):tag(d.profile||'Custom','bl');
+const mb=(a,b)=>(a?a+' Mbps':'No cap')+' / '+(b?b+' Mbps':'No cap');
+// ---------- pages
+const P={};
+P.overview=()=>{const d=S.devices,on=d.filter(x=>x.enabled),cap=on.filter(x=>!x.blocked).reduce((a,x)=>a+(+x.down||0),0);
+return hd('Network control center',"Good day. Here's your network.",'What your gateway is enforcing right now.',btn('Export config','exp()','s')+btn('＋ Add device rule',"edit('devices')",'ed'))+
+`<div class="g4">${st('Gateway state',gw().l)}${st('Managed devices',d.length)}${st('Rules enabled',S.traffic_rules.filter(x=>x.enabled).length+on.length)}${st('Download cap total',cap+' Mbps')}</div><div class="g2"><div class="c"><div class="ch"><h3>Device policies</h3><a onclick="go('devices')">Manage devices →</a></div>${d.slice(0,5).map(x=>`<div class="row"><span>${/phone/i.test(x.name)?'▯':'▣'}</span><div><b>${esc(x.name)}</b><br><span class="mu">${esc(x.ip)} · ${esc(x.profile)}</span></div><div>${x.blocked?'Blocked':(+x.down?x.down+' Mbps ↓':'No ↓ cap')}<br><span class="mu">${+x.up?x.up+' Mbps ↑':'No ↑ cap'}</span><div class="bar"><i style="width:${Math.min(100,x.down*5)}%"></i></div></div></div>`).join('')||'<p class="mu">No devices yet. Add one to start shaping.</p>'}</div>
+<div class="c"><h3>Policy activity</h3>${S.activity.slice(0,4).map(a=>`<div class="row"><span class="mu">${esc(a.t)}</span><div>${esc(a.m)}</div></div>`).join('')||'<p class="mu">No edits yet.</p>'}<h3 style="margin-top:16px">Windows gateway service</h3><div class="row"><div class="mu">${T?T.download_mbps+' Mbps ↓ · '+T.upload_mbps+' Mbps ↑ · '+T.shaped_packets+' shaped':'No telemetry from the gateway'}</div><span class="pill ${gw().ok?'ok':'warn'}">${esc(gw().t)}</span></div></div></div>`};
+const flt=(a,opts)=>`<div class="tb"><input placeholder="Search" value="${esc(fl.q)}" oninput="fl.q=this.value;renderAll(1)"><select onchange="fl.f=this.value;renderAll(1)">${opts.map(([v,l])=>`<option value="${v}" ${fl.f==v?'selected':''}>${l}</option>`).join('')}</select></div>`;
+const deviceActivityToggle=d=>{const open=deviceActivityExpanded.has(d.ip);return`<button class="device-activity-toggle" aria-expanded="${open}" aria-controls="device-activity-${esc(d.ip)}" data-device-ip="${esc(d.ip)}" onclick="toggleDeviceActivity(this)" title="${open?'Hide':'Show'} observed websites and services">${open?'▾':'▸'}</button>`};
+function deviceActivityRows(d,colspan){const open=deviceActivityExpanded.has(d.ip),names=(d.tls_names||[]).slice().sort((a,b)=>b.last_seen-a.last_seen),bypass=d.bypass||[];return`<tr class="device-activity"${open?'':' hidden'}><td colspan="${colspan}"><div id="device-activity-${esc(d.ip)}" class="device-activity-panel"><div class="ch"><h4>Websites / services observed</h4><span class="mu">${names.length} hostname${names.length==1?'':'s'}</span></div><p class="mu">These are visible TLS server names, not full URLs or confirmed app names. Encryption, QUIC/HTTP3, and VPNs can hide traffic details.</p>${names.length?names.map(n=>`<div class="row"><div><b>${esc(n.name)}</b></div><span class="mu">${new Date(n.last_seen*1000).toLocaleTimeString()}</span></div>`).join(''):'<p class="mu">No visible hostnames recorded yet.</p>'}${bypass.length?`<h4 style="margin-top:14px">Other detected traffic categories</h4><p class="mu">These categories do not identify a specific app or webpage.</p>${bypass.map(b=>tag(`${b.type} · ${b.flows} flows`,'rd')).join('')}`:''}</div></td></tr>`}
+function toggleDeviceActivity(button){const ip=button.dataset.deviceIp;if(deviceActivityExpanded.has(ip))deviceActivityExpanded.delete(ip);else deviceActivityExpanded.add(ip);renderAll(1)}
+P.devices=()=>{const q=fl.q.toLowerCase(),L=S.devices.filter(d=>(fl.f=='all'||(fl.f=='on'?d.enabled:d.blocked))&&(d.name+d.ip+d.mac).toLowerCase().includes(q)),live=new Map(((T&&T.devices)||[]).map(d=>[d.ip,d]));
+return hd('Devices','Devices','Per-device caps and live speeds.',btn('Export','exp()','s')+btn('＋ Add device',"edit('devices')",'ed'))+'<div class="nt">A device cap is a hard aggregate ceiling for everything that device does.</div>'+flt(0,[['all','All'],['on','Rules enabled'],['bl','Blocked']])+
+`<div class="c">${tbl(['Device','Download cap','Upload cap','Now ↓','Now ↑','Policy','Enabled','Actions'],L.map(d=>{const t=live.get(d.ip),activity=t||{ip:d.ip};return`<tr><td>${deviceActivityToggle(activity)}${/phone/i.test(d.name)?'▯':'▣'} <b>${esc(d.name)}</b><br><span class="mu">${esc(d.ip)} ${esc(d.mac)}</span></td><td>${d.down?d.down+' Mbps':'No cap'}</td><td>${d.up?d.up+' Mbps':'No cap'}</td><td>${t?t.down_mbps+' Mbps':'—'}</td><td>${t?t.up_mbps+' Mbps':'—'}</td><td>${nt(d)}</td><td>${tgl('devices',d.id,d.enabled)}</td><td>${act('devices',d.id,btn(d.blocked?'Unblock':'Block',`blk(${d.id})`,'s x')+' ')}</td></tr>${deviceActivityRows(activity,8)}`}))}</div>${det()}`};
+const det=()=>{const m=new Set(S.devices.map(d=>d.ip)),L=((T&&T.devices)||[]).filter(d=>!m.has(d.ip));return`<div class="c" style="margin-top:16px"><h3>Detected, not managed yet</h3><p class="mu">Devices the gateway sees on the hotspot that have no rule.${T?'':' No data from the gateway.'}</p>${tbl(['Device','Now ↓','Now ↑','Status',''],L.map(d=>`<tr><td>${deviceActivityToggle(d)}<b>${esc(d.name)}</b><br><span class="mu">${esc(d.ip)} ${esc(d.mac)}</span></td><td>${d.down_mbps} Mbps</td><td>${d.up_mbps} Mbps</td><td>${tag(d.online?'Online':'Offline')}</td><td><span class="ed">${btn('Add rule',`addDet('${esc(d.ip)}')`,'s x')}</span></td></tr>${deviceActivityRows(d,5)}`))}</div>`};
+const addDet=ip=>{const d=T.devices.find(x=>x.ip==ip);edit('devices',0,{ip,mac:d.mac,name:d.name})};
+P.apps=()=>{const q=fl.q.toLowerCase(),L=S.traffic_rules.filter(r=>(fl.f=='all'||r.action==fl.f)&&r.target.toLowerCase().includes(q));
+return hd('Apps & Websites','Apps & Websites','Rules apply to all hotspot devices and match domain names. App shortcuts work only for configured services; QUIC/HTTP3 and VPN traffic cannot be matched by site name.',btn('＋ Add traffic rule',"edit('traffic_rules')",'ed'))+flt(0,[['all','All'],['Speed cap','Speed cap'],['Priority','Priority'],['Block','Block']])+
+`<div class="c">${tbl(['App / website','Applies to','Action','Limit','Schedule','Enabled',''],L.map(r=>`<tr><td><b>${esc(r.target)}</b> ${tag(r.kind)}</td><td>${esc(r.scope)}${r.scope=='Selected device'?' ('+esc(r.device)+')':''}</td><td>${tag(r.action,r.action=='Block'?'rd':'bl')}</td><td>${r.action=='Speed cap'?r.limit+' Mbps':r.action=='Priority'?esc(r.priority):'—'}</td><td>${esc(r.schedule)}</td><td>${tgl('traffic_rules',r.id,r.enabled)}</td><td>${act('traffic_rules',r.id)}</td></tr>`))}</div>`};
+P.rules=()=>{const n=a=>tag(S.traffic_rules.filter(r=>r.enabled&&r.action==a).length+' active','bl'),dv=S.devices.filter(d=>d.enabled);
+const I=[['Device aggregate cap','A hard ceiling on one device’s total speed.',tag(dv.filter(d=>!d.blocked&&(d.down||d.up)).length+' active','bl')],['Website / app cap','Limits one site or app, within the device cap.',n('Speed cap')],['Blocking','Drops all traffic to the target. Always wins.',tag(dv.filter(d=>d.blocked).length+S.traffic_rules.filter(r=>r.enabled&&r.action=='Block').length+' active','bl')],['Priority','Low-priority traffic yields headroom; it never bypasses a cap.',n('Priority')]];
+return hd('Policy engine','Rules','How the gateway decides, in order.')+`<div class="g4">${I.map(i=>`<div class="c"><h3>${i[0]}</h3><p class="mu">${i[1]}</p>${i[2]}</div>`).join('')}</div><div class="c"><h3>Rule precedence</h3><ol><li>Block</li><li>Device aggregate caps</li><li>App / website caps</li><li>Priority and fair sharing</li><li>Schedules and profile overrides</li></ol></div>`};
+const cards=(k,fn)=>`<div class="g3">${S[k].map(x=>`<div class="c"><div class="ch"><h3>${esc(x.name)}</h3>${tgl(k,x.id,x.enabled)}</div><p class="mu">${esc(x.description)}</p>${fn(x)}<div>${act(k,x.id)}</div></div>`).join('')}</div>`;
+P.schedules=()=>hd('Time windows','Schedules','When rules apply.',btn('＋ Add schedule',"edit('schedules')",'ed'))+cards('schedules',s=>tag('◷ '+s.days)+tag(s.start+'–'+s.end,'bl'));
+P.profiles=()=>hd('Presets','Profiles','Reusable cap presets.',btn('＋ New profile',"edit('profiles')",'ed'))+cards('profiles',p=>tag(p.down?p.down+' Mbps down':'No download cap','bl')+tag(p.up?p.up+' Mbps up':'No upload cap','bl')+tag(p.priority));
+let sniQueryText='';
+let sniShowBackground=LS.hr_sni_background==='1';
+const sniExpanded=new Set();
+const SNI_MULTI_SUFFIXES=new Set(['co.uk','org.uk','ac.uk','gov.uk','com.au','net.au','org.au','co.nz','org.nz','co.jp','ne.jp','co.kr','com.cn','net.cn','org.cn','com.hk','com.sg','com.my','com.ph','com.vn','com.id','co.in','firm.in','net.in','org.in','co.za','com.br','com.mx','com.ar','com.tr','com.tw','com.ua','com.pl']);
+const SNI_BACKGROUND_SUFFIXES=['doubleclick.net','taboola.com','googleadservices.com','googlesyndication.com','google-analytics.com','googletagmanager.com','scorecardresearch.com','outbrain.com','criteo.com','adsrvr.org','adnxs.com'];
+function sniBaseDomain(host){
+const parts=host.toLowerCase().replace(/\.$/,'').split('.');
+if(parts.length<3)return parts.join('.');
+const suffix=parts.slice(-2).join('.');
+return parts.slice(-(SNI_MULTI_SUFFIXES.has(suffix)?3:2)).join('.');
+}
+function sniIsBackground(host){
+const h=host.toLowerCase();
+return SNI_BACKGROUND_SUFFIXES.some(x=>h===x||h.endsWith('.'+x))||h==='marketingplatform.google.com'||h==='firebaseremoteconfig.googleapis.com';
+}
+function sniResults(queryText){
+const query=queryText.trim(),m=query.match(/^tls\.handshake\.extensions_server_name\s+(contains|==)\s+"([^"]+)"$/i);
+if(query&&(!m||m[2].includes('://')))return'<p class="mu">Use a hostname only, without a scheme: <code>tls.handshake.extensions_server_name contains "example.com"</code> or <code>tls.handshake.extensions_server_name == "example.com"</code>.</p>';
+const op=m&&m[1].toLowerCase(),all=((T&&T.devices)||[]).flatMap(d=>(d.tls_names||[]).map(n=>({...n,device:d.name,ip:d.ip}))),filtered=all.filter(n=>!m||(op=='contains'?n.name.toLowerCase().includes(m[2].toLowerCase()):n.name.toLowerCase()==m[2].toLowerCase())),visible=sniShowBackground?filtered:filtered.filter(n=>!sniIsBackground(n.name)),groups=new Map();
+for(const n of visible){const base=sniBaseDomain(n.name),g=groups.get(base)||{hosts:new Map(),last_seen:0};const host=g.hosts.get(n.name)||{devices:new Set(),last_seen:0};host.devices.add(`${n.device} (${n.ip})`);host.last_seen=Math.max(host.last_seen,n.last_seen);g.hosts.set(n.name,host);g.last_seen=Math.max(g.last_seen,n.last_seen);groups.set(base,g)}
+const rows=[...groups].sort((a,b)=>b[1].last_seen-a[1].last_seen).map(([base,g])=>{const open=sniExpanded.has(base),safe=esc(base),children=[...g.hosts].sort((a,b)=>b[1].last_seen-a[1].last_seen).map(([host,h])=>`<div class="row"><div><b>${esc(host)}</b><br><span class="mu">${[...h.devices].sort().map(esc).join(', ')}</span></div><span class="mu">${new Date(h.last_seen*1000).toLocaleTimeString()}</span></div>`).join('');return`<tr><td><button class="sni-toggle" data-domain="${safe}" aria-expanded="${open}" title="${open?'Hide':'Show'} observed hostnames" onclick="toggleSniGroup(this)">${open?'▾':'▸'}</button><b>${safe}</b></td><td>${g.hosts.size} hostnames · ${new Set([...g.hosts.values()].flatMap(h=>[...h.devices])).size} devices</td><td>${new Date(g.last_seen*1000).toLocaleTimeString()}</td></tr>${open?`<tr><td class="sni-child" colspan="3">${children}</td></tr>`:''}`});
+const hidden=filtered.length-visible.length;
+return `<p class="mu">${groups.size} grouped domains · ${hidden} likely ad/analytics hostnames hidden</p>`+tbl(['Website / service domain','Observed names and devices','Last seen'],rows)
+}
+function toggleSniGroup(button){const domain=button.dataset.domain;if(sniExpanded.has(domain))sniExpanded.delete(domain);else sniExpanded.add(domain);renderSniResults()}
+function renderSniResults(){const r=$('#sniResults');if(r)r.innerHTML=sniResults($('#sniFilter').value)}
+P.traffic=()=>{const s=T?`Snapshot ${new Date(T.timestamp*1000).toLocaleTimeString()} · #${T.seq}`:'No data';
+return hd('Live','Traffic','Refreshes every 2 seconds.')+`<div class="g4">${[['Current ↓',T?T.download_mbps+' Mbps':'—'],['Current ↑',T?T.upload_mbps+' Mbps':'—'],['Shaped packets',T?T.shaped_packets:'—'],['Blocked flows',T?T.blocked_flows:'—']].map(x=>st(...x).replace('</div>',`<small class="mu">${s}</small></div>`)).join('')}</div><div class="c">${tbl(['Device','Now ↓','Now ↑','Caps ↓/↑','State','Hidden traffic seen'],((T&&T.devices)||[]).map(d=>`<tr><td>${deviceActivityToggle(d)}<b>${esc(d.name)}</b><br><span class="mu">${esc(d.ip)} ${esc(d.mac)}</span></td><td>${d.down_mbps} Mbps</td><td>${d.up_mbps} Mbps</td><td>${d.cap_down||'∞'} / ${d.cap_up||'∞'}</td><td>${tag((d.blocked?'Blocked':d.managed?'Managed':'Unmanaged')+(d.online?'':' · offline'),d.blocked?'rd':'bl')}</td><td>${(d.bypass||[]).map(b=>`<span class="tag rd" title="${esc(BY[b.type]||'Everything inside is hidden, so site rules cannot match it.')}">${esc(b.type)} ×${b.flows}</span>`).join('')||'<span class="mu">None seen</span>'}</td></tr>${deviceActivityRows(d,6)}`))}</div><div class="c" style="margin-top:16px"><h3>Visible HTTPS/TLS names (SNI)</h3><p class="mu">Domains are grouped by a best-effort base-domain estimate; observed hostnames remain listed below each group. Known ad/analytics hostnames are hidden by default, not blocked. Search readable TCP TLS names with <code>tls.handshake.extensions_server_name contains "example.com"</code> or <code>tls.handshake.extensions_server_name == "example.com"</code>. ECH, QUIC/HTTP3, and split handshakes can hide names.</p><div class="tb"><input id="sniFilter" value="${esc(sniQueryText)}" placeholder='tls.handshake.extensions_server_name contains "example.com"' oninput="sniQueryText=this.value;renderSniResults()"><label class="r" style="width:auto"><input id="sniBackground" type="checkbox" ${sniShowBackground?'checked':''} onchange="sniShowBackground=this.checked;LS.hr_sni_background=this.checked?'1':'';renderSniResults()"> Show likely ad/analytics domains</label></div><div id="sniResults">${sniResults(sniQueryText)}</div></div>`}
+P.gateway=()=>hd('System','Gateway & API','Where this dashboard talks to.')+`<div class="g2"><div class="c"><h3>Connection</h3><label>Gateway URL (blank = same host)</label><input id="gu" value="${esc(S.api.url)}"><label>Token (optional override)</label><input id="gk" value="${esc(S.api.key)}"><p class="r">${btn('Save','svGw()')}${btn('Test','tstGw()','s')}<span id="gs" class="pill">Not tested</span></p></div><div class="c"><div class="ch"><h3>Backend contract</h3>${btn('Copy','cp()','s x')}</div><pre id="ct">${CONTRACT}</pre></div></div>`;
+const BY={'QUIC / HTTP3':'UDP 443 hides the site name. Block UDP 443 so browsers fall back to HTTPS.','Encrypted ClientHello (ECH)':'The site name is encrypted, so site rules cannot match.','TLS without a readable name':'No readable site name in the TLS handshake.','DNS-over-HTTPS':'Private DNS lookups that skip DNS filtering.','DNS-over-TLS':'Private DNS lookups on port 853.'};
+const CONTRACT=`GET  /api/v1/health
+POST /api/v1/auth/signup | /auth/login
+GET  /api/v1/me
+GET|PUT /api/v1/policies (PUT: admin)
+GET  /api/v1/devices
+GET  /api/v1/telemetry
+POST /api/v1/test/enforcement (admin)
+GET  /api/v1/users (admin)
+POST /api/v1/users/<name>/approve|reject|role`;
+P.settings=()=>hd('System','Settings','Back up or reset your policies.',btn('Export JSON','exp()','s')+`<label class="b s ed">Import JSON<input type="file" accept=".json" hidden onchange="imp(this.files[0])"></label>`+btn('Reset','rst()','d ed'))+`<div class="c"><h3>What is enforced</h3><p>✔ Per-device up/down caps · device blocks · website/app block and caps (via TLS SNI) · schedules</p><p class="mu">✘ QUIC/HTTP3, VPN and encrypted-SNI traffic cannot be matched by name. Device caps still apply to it.</p></div>`;
+P.users=()=>hd('Admin','Users','Approve people who request access.')+`<div class="c">${tbl(['User','Role','Status','Actions'],users.map(u=>{const self=u.name==me.name,B=(p,l,c='s')=>btn(l,`usr('${esc(u.name)}','${p}')`,c+' x');return`<tr><td>${esc(u.name)}</td><td>${esc(u.role)}</td><td>${tag(u.status,u.status=='pending'?'rd':'bl')}</td><td>${self?'—':u.status=='pending'?B('approve','Approve','')+' '+B('reject','Reject','d'):B('role','Make '+(u.role=='admin'?'viewer':'admin'))+' '+B('reject','Remove','d')}</td></tr>`}))}</div>`;
+const TITLES={overview:'Overview',devices:'Devices',apps:'Apps & Websites',rules:'Rules',schedules:'Schedules',traffic:'Traffic',profiles:'Profiles',gateway:'Gateway & API',settings:'Settings',users:'Users'};
+function renderAll(keep){const N=[['Workspace',[['overview','Overview','▦'],['devices','Devices','▣'],['apps','Apps & Websites','◉'],['rules','Rules','⌘'],['schedules','Schedules','◷'],['traffic','Traffic','⌁'],['profiles','Profiles','◈']]],['System',[['gateway','Gateway & API','⌘'],['settings','Settings','⚙'],...(isA()?[['users','Users','☺']]:[])]]];
+$('#sb').innerHTML=`<div class="logo"><i>H</i>headroom</div>`+N.map(([g,l])=>`<small>${g}</small>`+l.map(([k,t,i])=>`<button class="${pg==k?'on':''}" onclick="go('${k}')"><span>${i}</span>${t}</button>`).join('')).join('')+`<div class="run">Dashboard running locally</div>`;
+topbar();const f=document.activeElement&&document.activeElement.tagName=='INPUT'&&document.activeElement.closest('.tb'),pos=f&&document.activeElement.selectionStart;$('#pg').innerHTML=P[pg]();
+if(f){const i=$('.tb input');i.focus();i.setSelectionRange(pos,pos)}document.body.classList.toggle('ro',!!me&&!isA())}
+function topbar(){const g=gw();$('#tb').innerHTML=`<div class="r"><span id="mb" class="pill" onclick="$('#sb').classList.toggle('open')">☰</span><b>Headroom</b><span class="mu">/ ${TITLES[pg]}</span></div><div class="r"><button class="pill" onclick="theme()">Theme</button><button class="pill" onclick="logout()">Sign out</button><span class="pill">LOCAL WORKSPACE</span><span class="pill ${g.ok?'ok':'warn'}">${esc(g.t)}</span><span class="av" title="${esc(me&&me.name)} (${esc(me&&me.role)})">${esc((me&&me.name||'?')[0].toUpperCase())}</span></div>`}
+async function go(p){pg=p;fl={q:'',f:'all'};$('#sb').classList.remove('open');if(p=='users'){try{users=(await api('/users')).users}catch(e){toast(e.message)}}renderAll()}
+// ---------- editing
+const K={devices:{n:'device',d:()=>({name:'',ip:'',mac:'',down:0,up:0,enabled:true,blocked:false,profile:'Work'}),f:()=>[['name','Name'],['ip','IP address','dl',((T&&T.devices)||[]).map(d=>d.ip)],['mac','MAC (optional)'],['down','Download cap Mbps (0 = no cap)','number'],['up','Upload cap Mbps (0 = no cap)','number'],['profile','Profile','select',[...S.profiles.map(p=>p.name),'Custom']]],v:v=>/^\d{1,3}(\.\d{1,3}){3}$/.test(v.ip)||'Enter a valid IPv4 address'},
+traffic_rules:{n:'traffic rule',d:()=>({target:'',kind:'Website',scope:'All devices',device:'',action:'Speed cap',limit:5,priority:'Normal',schedule:'Always',enabled:true}),f:()=>[['target','Domain or app (e.g. youtube.com)'],['kind','Kind','select',['Website','App','Category']],['scope','Applies to','select',['All devices','Selected device','Guest devices','Work profile']],['device','Device (when “Selected device”)','select',['',...S.devices.map(d=>d.ip)]],['action','Action','select',['Speed cap','Priority','Block']],['limit','Speed cap Mbps','number'],['priority','Priority','select',['High','Normal','Low']],['schedule','Schedule','select',['Always',...S.schedules.map(s=>s.name)]]],v:v=>v.scope!='Selected device'||v.device||'Pick a device',nm:'target'},
+schedules:{n:'schedule',d:()=>({name:'',days:'Mon–Fri',start:'09:00',end:'17:00',description:'',enabled:true}),f:()=>[['name','Name'],['days','Days','dl',['Mon–Fri','Every day','Weekend','Mon,Wed,Fri']],['start','Start','time'],['end','End (earlier than start = overnight)','time'],['description','Description','text','',1]]},
+profiles:{n:'profile',d:()=>({name:'',description:'',down:0,up:0,priority:'Balanced',enabled:true}),f:()=>[['name','Name'],['down','Download cap Mbps','number'],['up','Upload cap Mbps','number'],['priority','Priority style','select',['Business first','Balanced','Guest conservative']],['description','Description','text','',1]]}};
+function fld([k,l,t='text',o,full],v){const id='f_'+k,val=esc(v[k]);const i=t=='select'?`<select id="${id}">${o.map(x=>`<option ${x==v[k]?'selected':''}>${esc(x)}</option>`).join('')}</select>`:t=='dl'?`<input id="${id}" list="${id}l" value="${val}"><datalist id="${id}l">${o.map(x=>`<option>${esc(x)}`).join('')}</datalist>`:`<input id="${id}" type="${t}" value="${val}" ${t=='number'?'min="0" step="any"':''}>`;return`<div class="${full?'f':''}"><label>${l}</label>${i}</div>`}
+function edit(k,id,pre){const c=K[k],cur=id?S[k].find(x=>x.id==id):null,v={...(cur||c.d()),...pre},F=c.f();
+$('#md').hidden=false;$('#md').innerHTML=`<div class="mc"><h3>${cur?'Edit':'Add'} ${c.n}</h3><div class="fg">${F.map(f=>fld(f,v)).join('')}</div><p id="me" style="color:var(--rd)"></p><div class="r">${btn('Save','svM()')}${btn('Cancel','cl()','s')}</div></div>`;
+$('#md').dataset.k=k;$('#md').dataset.id=id||'';
+if(k=='devices'){$('#f_ip').onchange=e=>{const d=((T&&T.devices)||[]).find(x=>x.ip==e.target.value);if(d){$('#f_mac').value=d.mac||'';if(!$('#f_name').value||$('#f_name').value==v.ip)$('#f_name').value=d.name}};$('#f_profile').onchange=e=>{const p=S.profiles.find(x=>x.name==e.target.value);if(p){$('#f_down').value=p.down;$('#f_up').value=p.up}}}}
+const cl=()=>$('#md').hidden=true;
+function svM(){const k=$('#md').dataset.k,id=+$('#md').dataset.id,c=K[k],cur=id?S[k].find(x=>x.id==id):null,v={...(cur||c.d())};
+c.f().forEach(([f,,t])=>{const e=$('#f_'+f);v[f]=t=='number'?Math.max(0,+e.value||0):e.value.trim()});
+const nm=v[c.nm||'name'],r=!nm?'A name is required':c.v?c.v(v):true;if(r!==true){$('#me').textContent=r;return}
+if(v.start&&(!v.start||!v.end)){$('#me').textContent='Start and end times are required';return}
+if(cur)Object.assign(cur,v);else S[k].push({...v,id:nid(S[k])});cl();saveState((cur?'Edited ':'Added ')+c.n+' '+nm)}
+function tog(k,id,on){const x=S[k].find(y=>y.id==id);x.enabled=on;saveState((on?'Enabled ':'Disabled ')+(x.name||x.target))}
+function blk(id){const d=S.devices.find(x=>x.id==id);d.blocked=!d.blocked;saveState((d.blocked?'Blocked ':'Unblocked ')+d.name)}
+function del(k,id){const x=S[k].find(y=>y.id==id);if(!confirm('Delete '+(x.name||x.target)+'?'))return;S[k]=S[k].filter(y=>y.id!=id);saveState('Deleted '+(x.name||x.target))}
+const dl=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=n;a.click()};
+const exp=()=>dl('headroom-config.json',JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,S[k]])),null,2));
+async function imp(f){try{const j=JSON.parse(await f.text());if(!Array.isArray(j.devices)||!Array.isArray(j.traffic_rules))throw Error('File needs devices and traffic_rules arrays');KEYS.forEach(k=>{if(Array.isArray(j[k]))S[k]=j[k]});saveState('Imported config')}catch(e){toast('Import failed: '+e.message)}}
+function rst(){if(confirm('Reset all policies? This removes every device and rule.')){Object.assign(S,DEF());saveState('Reset to defaults')}}
+async function usr(n,a){try{await api('/users/'+encodeURIComponent(n)+'/'+a,{m:'POST',b:a=='role'?{role:users.find(u=>u.name==n).role=='admin'?'viewer':'admin'}:{}});users=(await api('/users')).users;renderAll()}catch(e){toast(e.message)}}
+function svGw(){S.api.url=$('#gu').value.trim();S.api.key=$('#gk').value.trim();LS.hr_url=S.api.url;toast('Connection saved')}
+async function tstGw(){svGw();const s=$('#gs');try{const r=isA()?await api('/test/enforcement',{m:'POST'}):await api('/health');s.textContent=r.enforcement_state;s.className='pill '+(r.enforcement_state=='active'?'ok':'warn')}catch(e){s.textContent='Unreachable';s.className='pill warn'}}
+const cp=()=>navigator.clipboard.writeText(CONTRACT).then(()=>toast('Copied'));
+const theme=()=>{document.body.classList.toggle('dark');LS.hr_dark=document.body.classList.contains('dark')?1:''};
+// ---------- auth + polling
+async function auth(kind){const u=$('#lu').value.trim(),p=$('#lp').value;S.api.url=$('#lgu').value.trim();LS.hr_url=S.api.url;$('#le').textContent='';
+try{if(kind=='up'){const r=await api('/auth/signup',{m:'POST',b:{username:u,password:p}});$('#le').style.color='var(--gr)';$('#le').textContent=r.message}else{$('#le').style.color='var(--rd)';const r=await api('/auth/login',{m:'POST',b:{username:u,password:p}});SS.hr_tok=r.token;await boot()}}catch(e){$('#le').style.color='var(--rd)';$('#le').textContent=e.message}}
+async function boot(){try{me=(await api('/me')).user;const p=await api('/policies');if(KEYS.some(k=>(p[k]||[]).length))KEYS.forEach(k=>{if(Array.isArray(p[k]))S[k]=p[k]});$('#lg').hidden=true;clearInterval(timer);poll();timer=setInterval(poll,2000);renderAll()}catch(e){$('#le').textContent=e.message}}
+function logout(){SS.removeItem('hr_tok');me=null;T=null;clearInterval(timer);$('#lg').hidden=false;$('#lp').value='';renderAll()}
+async function poll(){try{T=await api('/telemetry')}catch(e){T=null}topbar();if(['traffic','overview','devices'].includes(pg))renderAll(1)}
+if(LS.hr_dark)document.body.classList.add('dark');$('#lgu').value=S.api.url;renderAll();SS.hr_tok?boot():0;
+</script></body></html>
